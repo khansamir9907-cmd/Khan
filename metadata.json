@@ -1,0 +1,8 @@
+{
+  "name": "Khan Tournament",
+  "description": "Free Fire esports tournament platform with two-step player registration and login, UPI wallet deposits and withdrawals, private custom room credentials, and full admin control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

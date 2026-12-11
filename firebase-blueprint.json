@@ -1,0 +1,616 @@
+{
+  "entities": {
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application, payment UPI, and support configuration controlled by the admin.",
+      "type": "object",
+      "properties": {
+        "appName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Public brand name of the tournament platform."
+        },
+        "upiId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9.\\-_]{2,64}@[a-zA-Z0-9]{2,20}$",
+          "description": "Official UPI ID for receiving deposits and entry payments."
+        },
+        "paymentPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9]{10,15}$",
+          "description": "Official payment and support mobile number."
+        },
+        "announcement": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Live announcement text displayed on the arena dashboard."
+        },
+        "minDeposit": {
+          "type": "number",
+          "description": "Minimum deposit amount in INR."
+        },
+        "minWithdraw": {
+          "type": "number",
+          "description": "Minimum withdrawal amount in INR."
+        },
+        "maintenanceMode": {
+          "type": "boolean",
+          "description": "Whether non-admin tournament joins are paused."
+        },
+        "appTagline": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Short tagline shown on the auth showcase and footer."
+        },
+        "heroTitle": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Customizable hero headline on the arena dashboard."
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Customizable hero subtitle on the arena dashboard."
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["amber", "emerald", "crimson", "sky"],
+          "description": "Primary UI accent palette selected by the admin."
+        },
+        "defaultRules": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Default rules template pre-filled for new tournaments."
+        },
+        "supportWhatsapp": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Support WhatsApp or phone number for player help."
+        },
+        "registrationEnabled": {
+          "type": "boolean",
+          "description": "Whether new player registrations are open."
+        },
+        "showHeroBanner": {
+          "type": "boolean",
+          "description": "Toggle visibility of the hero banner on the arena dashboard."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were last updated."
+        }
+      },
+      "required": [
+        "appName",
+        "upiId",
+        "paymentPhone",
+        "announcement",
+        "minDeposit",
+        "minWithdraw",
+        "maintenanceMode",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized co-admin record granting full app control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile including Free Fire identity, contact PII, PIN hash, and server-verified wallet balance.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\- ]{10,15}$"
+        },
+        "ffIgn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "ffUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 15,
+          "pattern": "^[0-9]{6,15}$"
+        },
+        "pinHash": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "walletBalance": {
+          "type": "number"
+        },
+        "totalWins": {
+          "type": "number"
+        },
+        "totalKills": {
+          "type": "number"
+        },
+        "matchesPlayed": {
+          "type": "number"
+        },
+        "isBanned": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["player", "admin"]
+        },
+        "lastJoinedTournamentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastWithdrawalId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "ffIgn",
+        "ffUid",
+        "pinHash",
+        "walletBalance",
+        "totalWins",
+        "totalKills",
+        "matchesPlayed",
+        "isBanned",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire tournament listing without private room credentials.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Solo", "Duo", "Squad", "Clash Squad", "Lone Wolf"]
+        },
+        "map": {
+          "type": "string",
+          "enum": ["Bermuda", "Purgatory", "Kalahari", "Alpine", "NeXTerra"]
+        },
+        "perspective": {
+          "type": "string",
+          "enum": ["Battle Royale", "Clash Squad", "Custom Room"]
+        },
+        "entryFee": {
+          "type": "number"
+        },
+        "prizePool": {
+          "type": "number"
+        },
+        "perKill": {
+          "type": "number"
+        },
+        "maxSlots": {
+          "type": "number"
+        },
+        "filledSlots": {
+          "type": "number"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "live", "completed", "cancelled"]
+        },
+        "rules": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "roomPublished": {
+          "type": "boolean"
+        },
+        "winnerIgn": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "mode",
+        "map",
+        "perspective",
+        "entryFee",
+        "prizePool",
+        "perKill",
+        "maxSlots",
+        "filledSlots",
+        "startTime",
+        "status",
+        "rules",
+        "roomPublished",
+        "winnerIgn",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Private Free Fire Custom Room ID and Password visible only to joined participants and admins.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "roomPassword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "roomNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "roomPassword", "roomNote", "updatedAt"]
+    },
+    "TournamentParticipant": {
+      "title": "TournamentParticipant",
+      "description": "Registered participant slot inside a tournament without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tournamentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ffIgn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "ffUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 15,
+          "pattern": "^[0-9]{6,15}$"
+        },
+        "slotNumber": {
+          "type": "number"
+        },
+        "entryFeePaid": {
+          "type": "number"
+        },
+        "kills": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "number"
+        },
+        "prizeWon": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["joined", "played", "winner", "disqualified"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "tournamentId",
+        "ffIgn",
+        "ffUid",
+        "slotNumber",
+        "entryFeePaid",
+        "kills",
+        "rank",
+        "prizeWon",
+        "status",
+        "joinedAt"
+      ]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "UPI payment verification request submitted by a player after paying to the admin UPI/phone.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "ffIgn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\- ]{10,15}$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "utrNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["UPI", "PhonePe", "GPay", "Paytm"]
+        },
+        "upiIdUsed": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "playerName",
+        "ffIgn",
+        "phone",
+        "amount",
+        "utrNumber",
+        "paymentMethod",
+        "upiIdUsed",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Player prize money withdrawal request to their UPI ID or phone.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ffIgn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "payoutUpi": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 80
+        },
+        "payoutPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\- ]{10,15}$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "ffIgn",
+        "payoutUpi",
+        "payoutPhone",
+        "amount",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable ledger entry for wallet deposits, entry fees, prizes, and withdrawals.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["deposit", "entry_fee", "prize_win", "withdrawal", "refund", "admin_adjustment"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "referenceId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "type", "amount", "description", "referenceId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global platform configuration including UPI ID, phone, and announcements."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Co-admin lookup registry."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player account profiles and wallet balances (strictly owner or admin readable)."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Public tournament listings and slot counts."
+    },
+    "/tournaments/{tournamentId}/room_info/{docId}": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Room ID and Password protected for joined players and admins only."
+    },
+    "/tournaments/{tournamentId}/participants/{uid}": {
+      "schema": { "$ref": "#/entities/TournamentParticipant" },
+      "description": "Joined players and match kill/rank results per tournament."
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "UPI payment deposit verification requests."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Player prize withdrawal requests."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Player wallet ledger history."
+    }
+  }
+}
